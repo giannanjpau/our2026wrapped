@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 2026 Scrapbook</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="Grand Rapids.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="book-wrapper">
+    <div class="flipbook">
+    <div class="hard">OUR 2026 WRAPPED <small>~ Let's go down memory lane shall we?</small></div>
+    <div class="hard"></div>
+    <div>
+      <small>You were my favourite part of this year</small>
+      <small>Here are some highlights</small>
+    </div>
+    <div>
+      <img src="a.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="aegyo.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="anniversary.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="sasuke.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="seven.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="shingle.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="six.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="stare.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="sweetheart.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="ramen.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="ring.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="b.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="beach.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="c.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="caeey.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="cheeky.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="cutie.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="d.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="date.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="e.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="eight.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="eleven.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="f.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="fivr.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="floor.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="four.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="gorg.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="oh.jpeg" alt="" />
+    </div>
+    <div>
+      <img src="mog.jpeg" alt="" />
+     
+    </div>
+    <div>
+      <img src="mojimoimoi.jpeg" alt="" />
+     
+    </div>
+    <div>
+      <img src="one.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="ontop.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="nine.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="ten.jpeg" alt="" />
+      <
+    </div>
+    <div>
+      <img src="three.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="twelve.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="two.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="gaslight.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="suit.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="kissy.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="weido.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="sleep 1.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="sleep 2.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="inyene and i.jpeg" alt="" />
+      
+    </div>
+    <div>
+      <img src="cute smile.jpeg" alt="" />
+      
+    </div>
+    <div class="hard"></div>
+    <div class="hard">This is just the beginning<small>Can't wait to make more memories with you</small></div>
+    <div class="page end-page">
+  <h3>You think that's it? Nah</h3>
+  <p>There’s more waiting for you.</p>
+  <a href="secondpage.html" class="nav-btn">
+    Continue →
+  </a>
+</div>
+    </div>
+  </div>
+
+  <!-- Quick Navigation Controls -->
+  <div class="controls">
+    <a href="index.html" class="nav-pill primary">Back to Wrapped ↺</a>
+  </div>
+
+
+  <!-- Your Existing Separate JS Files -->
+  <script src="jquery.js"></script>
+  <script src="turn.js"></script>
+  <script>
+    $(".flipbook").turn({
+      width: 960,
+      height: 580,
+      autoCenter: true,
+      gradients: true,
+      acceleration: true
+    });
+
+    $("#prevBtn").on("click", function () {
+      $(".flipbook").turn("previous");
+    });
+
+    $("#nextBtn").on("click", function () {
+      $(".flipbook").turn("next");
+    });
+
+    $(document).on("keydown", function (e) {
+      if (e.key === "ArrowLeft") $(".flipbook").turn("previous");
+      if (e.key === "ArrowRight") $(".flipbook").turn("next");
+    });
+
+    const music = document.getElementById("bg-music");
+    document.addEventListener("click", () => {
+      if (music) {
+        music.volume = 0.4;
+        music.play().catch(() => {});
+      }
+    }, { once: true });
+  </script>
+
+</body>
+</html>

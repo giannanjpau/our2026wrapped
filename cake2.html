@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our 2026 Achievement Cake</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      background: radial-gradient(circle at 75% 20%, rgba(0, 195, 255, 0.32) 0%, transparent 45%), radial-gradient(circle at 30% 60%, #0044cc 0%, #001a66 55%, #02040a 100%);
+      color: #f4f9ff; padding: 18px 16px; overflow-x: hidden;
+    }
+    .header { text-align: center; z-index: 5; }
+    .badge { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.35); font-size: 0.75rem; font-weight: 700; color: #7dd3fc; margin-bottom: 6px; }
+    h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; }
+    .subtitle { font-size: 0.88rem; color: rgba(224, 242, 254, 0.8); margin-top: 4px; }
+
+    /* CAKE + NOTES WRAPPER */
+    .cake-stage { position: relative; width: 360px; height: 310px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; z-index: 5; }
+    .sticks-layer { position: relative; width: 100%; height: 165px; z-index: 10; }
+    .stick { position: absolute; bottom: -4px; left: var(--x); transform: translateX(-50%) rotate(var(--r)); transform-origin: bottom center; display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: var(--z); transition: transform 0.2s ease; }
+    .stick:hover, .stick.active { transform: translateX(-50%) rotate(0deg) translateY(-8px) scale(1.1); z-index: 50 !important; }
+    .flag { background: #ffffff; color: #020817; padding: 4px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; border: 1.5px solid #38bdf8; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+    .stick.active .flag { background: #38bdf8; border-color: #ffffff; box-shadow: 0 0 16px #00d4ff, 2px 2px 0 #ff2a55; }
+    .stem { width: 3px; height: var(--h); background: #cbd5e1; border-radius: 2px; }
+
+    /* TWO-TIER FROSTED CAKE */
+    .cake { display: flex; flex-direction: column; align-items: center; cursor: pointer; z-index: 6; }
+    .cake:active { transform: scale(0.97); }
+    .tier-1 { width: 220px; height: 58px; background: linear-gradient(180deg, #ffffff, #dbeafe); border-radius: 16px 16px 4px 4px; border-top: 14px solid #38bdf8; display: flex; justify-content: center; align-items: center; font-size: 0.68rem; font-weight: 800; color: #0284c7; letter-spacing: 0.05em; box-shadow: 0 6px 16px rgba(0,0,0,0.3); }
+    .tier-2 { width: 290px; height: 72px; background: linear-gradient(180deg, #eff6ff, #bfdbfe); border-radius: 12px 12px 8px 8px; border-top: 14px solid #0284c7; margin-top: -2px; display: flex; justify-content: center; align-items: center; font-size: 0.95rem; font-weight: 800; color: #002b80; box-shadow: 0 12px 28px rgba(0,0,0,0.5); }
+    .plate { width: 330px; height: 12px; background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.6); border-radius: 999px; }
+
+    /* GLASS CARD */
+    .card { width: min(92vw, 420px); padding: 18px 22px; border-radius: 24px; background: rgba(3, 12, 34, 0.5); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(125, 211, 252, 0.35); text-align: center; z-index: 10; }
+    .card-tag { font-size: 0.72rem; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .card-desc { font-size: 0.9rem; color: rgba(224, 242, 254, 0.88); line-height: 1.4; }
+
+    .controls { display: flex; gap: 10px; z-index: 20; }
+    .btn { padding: 9px 20px; border-radius: 999px; background: rgba(15, 35, 80, 0.75); border: 1.5px solid rgba(125, 211, 252, 0.5); color: #fff; font-size: 0.84rem; font-weight: 600; text-decoration: none; }
+    .btn.white { background: #fff; color: #020817; border-color: #fff; font-weight: 700; }
+  </style>
+</head>
+<body>
+    <audio id="bg-music" loop> 
+<source src="Fly Me To The Moon - Claire.mp3" type="audio/mpeg">
+  </audio>
+  <div class="header">
+    <div class="badge" id="badge">1 / 10 ACHIEVEMENTS</div>
+    <h1>Our 2026 Achievement Cake</h1>
+    <p class="subtitle">Tap the cake or any note on top to read our wins</p>
+  </div>
+
+  <div class="cake-stage">
+    <div class="sticks-layer" id="sticks"></div>
+    <div class="cake" id="cake">
+      <div class="tier-1">TAP CAKE ✦</div>
+      <div class="tier-2">✦ 2026 MILESTONES ✦</div>
+      <div class="plate"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-tag" id="cTag">✦ ACHIEVEMENT 1 OF 10 ✦</div>
+    <div class="card-title" id="cTitle">Our First Mini-Vacation Together</div>
+    <div class="card-desc" id="cDesc">We finally made it out of our usual routine and created core memories we'll talk about forever.</div>
+  </div>
+
+  <div class="controls">
+    <a href="index.html" class="btn">← Wrapped</a>
+    <a href="scrapbook.html" class="btn white">Scrapbook</a>
+    <a href="videos.html" class="btn">Time Capsule→</a>
+  </div>
+
+  <script>
+    const notes = [
+      { s: "#1 Working", t: "Navigating the music industry", d: "From Hustle Kpa to 2slick to Chanel to 1 of 1, this year you created work that touched people", x: "14%", h: 55, r: -14, z: 2 },
+      { s: "#2 Youtube", t: "Crushed Your Creative Projects", d: "You started animating and posting on Youtube again with your video, diary of a failed artist reaching over 2.7k views", x: "22%", h: 95, r: -9, z: 1 },
+      { s: "#3 Music", t: "Music of the soul", d: "When things got stressful or emotional, music became your means of escapism, particularly with your song, that's a promise", x: "31%", h: 68, r: -5, z: 3 },
+      { s: "#4 Salsa", t: "Your Third Space", d: "When life was overwhelming, Salsa become your second home. Swaying your hips and enjoy other people's company was relieving and now you have a salsa partner for life.", x: "39%", h: 112, r: -2, z: 1 },
+      { s: "#5 Odunsi", t: "Meeting your favourite artist", d: "This year you got to meet and actively work with a person you admired growing up and someone who continues to leave a mark on you.", x: "48%", h: 76, r: 0, z: 4 },
+      { s: "#6 Cordacopia", t: "The Beginning of Jupe's Loft", d: "This year you created your discord server that connected so many creatives like yourself and established an online third space.", x: "56%", h: 116, r: 2, z: 1 },
+      { s: "#7 Social Media", t: "Growing an audience", d: "This year, although not consistently, you posted your work gaining followers, and an active audience who genuinely love and fuck with your work", x: "64%", h: 70, r: 5, z: 3 },
+      { s: "#8 Panels", t: "The Best Host", d: "This year you hosted or spoke on panels at multiple events in school as well as one outside school (sababa)", x: "72%", h: 100, r: 8, z: 2 },
+      { s: "#9 Self-Recognition", t: "Prioritizing Your Mental Health", d: "This year, although later on, you learned more about yourself and are actively working towards loving yourself.", x: "80%", h: 62, r: 11, z: 3 },
+      { s: "#10 Still Us", t: "Made It Through 2026 Stronger", d: "365 days of growth, loyalty, and turning ordinary days into my favorite place to be.", x: "87%", h: 86, r: 15, z: 1 }
+    ];
+
+    const sticksBox = document.getElementById("sticks");
+    let cur = 0;
+
+    notes.forEach((n, i) => {
+      const el = document.createElement("div");
+      el.className = "stick" + (i === 0 ? " active" : "");
+      el.style.cssText = `--x:${n.x}; --h:${n.h}px; --r:${n.r}deg; --z:${n.z};`;
+      el.innerHTML = `<div class="flag">${n.s}</div><div class="stem"></div>`;
+      el.onclick = () => select(i);
+      sticksBox.appendChild(el);
+    });
+
+    const allSticks = document.querySelectorAll(".stick");
+
+    function select(i) {
+      cur = i;
+      allSticks.forEach(s => s.classList.remove("active"));
+      allSticks[i].classList.add("active");
+      document.getElementById("badge").textContent = `${i + 1} / 10 ACHIEVEMENTS`;
+      document.getElementById("cTag").textContent = `✦ ACHIEVEMENT ${i + 1} OF 10 ✦`;
+      document.getElementById("cTitle").textContent = notes[i].t;
+      document.getElementById("cDesc").textContent = notes[i].d;
+    }
+
+    document.getElementById("cake").onclick = () => select((cur + 1) % notes.length);
+  
+  const music = document.getElementById("bg-music");
+
+document.addEventListener("click", () => {
+  music.volume = 0.4;
+  music.play().catch(err => console.log("Audio play error:", err));
+}, { once: true });
+
+  </script>
+</body>
+</html>

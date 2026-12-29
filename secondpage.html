@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OUR 2026 WRAPPED - Quiz</title>
+<style>
+    @import url('https://googleapis.com');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(0, 195, 255, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 30% 60%, #0044cc 0%, #001a66 55%, #02040a 100%);
+      color: #f4f9ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      overflow-x: hidden;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    /* Ambient glowing cyan & cobalt orbs behind the frosted glass */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 300px;
+      height: 300px;
+      background: rgba(0, 212, 255, 0.35);
+      top: 10%;
+      left: 10%;
+    }
+
+    body::after {
+      width: 280px;
+      height: 280px;
+      background: rgba(29, 78, 216, 0.45);
+      bottom: 8%;
+      right: 10%;
+    }
+
+    /* Frosted iOS Glass Quiz Card */
+    .page.quiz-page {
+      position: relative;
+      z-index: 2;
+      background: rgba(3, 12, 34, 0.42);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
+      padding: 46px 36px;
+      border-radius: 30px;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      animation: fadeIn 0.8s forwards ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(56, 189, 248, 0.45);
+    }
+
+    p {
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+      color: rgba(224, 242, 254, 0.88);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    /* Frosted Glass Option Pills */
+    .option {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      padding: 15px 20px;
+      border-radius: 16px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .option:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: #7dd3fc;
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 10px 24px rgba(0, 212, 255, 0.3);
+    }
+
+    .option:disabled {
+      cursor: not-allowed;
+      opacity: 0.78;
+    }
+
+    .option.correct {
+      background: rgba(16, 185, 129, 0.88) !important;
+      border-color: #6ee7b7 !important;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.45);
+    }
+
+    .option.incorrect {
+      background: rgba(255, 42, 85, 0.88) !important;
+      border-color: #fda4af !important;
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(255, 42, 85, 0.45);
+    }
+
+    #feedback, #score {
+      margin-top: 18px;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.45s ease;
+    }
+
+    #score {
+      color: #7dd3fc;
+    }
+
+    #feedback.hidden, #score.hidden {
+      display: none;
+    }
+
+    #feedback:not(.hidden), #score:not(.hidden) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Next Question Button */
+    #next-btn {
+      background: rgba(56, 189, 248, 0.92);
+      color: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 14px 32px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 22px;
+      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.38);
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    #next-btn:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(0, 212, 255, 0.55);
+    }
+
+    #next-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    /* Start Screen Overlay */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(0, 195, 255, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 30% 60%, #0044cc 0%, #001a66 55%, #02040a 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 10;
+      animation: fadeIn 1.5s ease-in;
+    }
+
+    .start-screen h2 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+    }
+
+    .start-screen p {
+      color: rgba(224, 242, 254, 0.85);
+      margin-bottom: 30px;
+    }
+
+    #start-btn {
+      padding: 16px 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: #ffffff;
+      color: #020817;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+
+    #start-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 14px 35px rgba(0, 212, 255, 0.65);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Final Secret Love Letter Button */
+       #loveletter-btn {
+      background: #ffffff;
+      color: #020817;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      padding: 15px 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      margin-top: 22px;
+      box-shadow: 0 10px 25px rgba(0, 212, 255, 0.45), 3px 3px 0 #ff2a55;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+
+    #loveletter-btn:hover {
+      background: #e0f2fe;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(0, 212, 255, 0.65), 3px 3px 0 #ff2a55;
+    }
+
+    #loveletter-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 550px) {
+      .page.quiz-page { padding: 36px 22px; }
+      .option, #next-btn { padding: 13px 18px; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+    <audio  id="bg-music" loop> 
+<source src="fairy-fountain.mp3" type="audio/mpeg">
+</audio>
+
+<div id="start-screen" class="start-screen">
+  <h2>Up for a challenge?</h2>
+  <p>Let’s see how well you remember us.</p>
+  <button id="start-btn">Start</button>
+</div>
+
+
+  <div class="page quiz-page hidden" >
+    <h2>TRIVIA TIME</h2>
+    <p id="question"></p>
+
+    <div class="quiz-options"></div>
+
+    <p id="feedback" class="hidden"></p>
+    <p id="score" class="hidden"></p>
+    <button id="next-btn" class="hidden">Next one</button>
+    <a href="loveletter.html" id="loveletter-btn" class="hidden">I have a secret</a>
+  </div>
+
+
+
+<script>
+  const music = document.getElementById("bg-music");
+  const startBtn = document.getElementById("start-btn");
+  const startScreen = document.getElementById("start-screen");
+  const quizPage = document.querySelector(".quiz-page");
+
+  startBtn.addEventListener("click", () => {
+    music.volume = 0.4;
+    music.play().catch(err => console.log(err));
+
+    startScreen.classList.add("hidden");
+    quizPage.classList.remove("hidden");
+
+    showQuestion(); // quiz starts HERE
+  });
+</script>
+
+
+  <script>
+    const questions = [
+      { question: "Favourite AOT Character?", options: ["Armin", "Sasha", "Mikasa", "Marco"], correct: 0 },
+      { question: "When is our anniversary?", options: ["May 2nd", "May 13th", "May 4th", "July 5th"], correct: 3 },
+      { question: "My top non-animated TV series this year?", options: ["Percy Jackson", "Off Campus", "Love Island", "The Body"], correct: 1 },
+      { question: "Favourite physical touch?", options: ["Thigh caressing", "Ear licking", "Neck Kissing", "Poking"], correct: 0 },
+      { question: "My favourite book?", options: ["Terms and Conditions", "Love on the Brain", "The Love Hypothesis", "The Deal"], correct: 2 },
+      { question: "My top love language?", options: ["Physical Touch", "Words of Affirmation", "Acts of Service", "Quality Time"], correct: 0 },
+      { question: "Best way to make up after a petty disagreement?", options: ["Food", "Makeout Sesh", "Sleep", "Shower"], correct: 1 },
+      { question: "What's my nickname for you?", options: ["Afang", "Jupe", "Inyene", "Akan"], correct: 2 },
+      { question: "What's the thing I brag about you to others?", options: ["Your Gentleness", "Your creativity", "Your kindness", "Your personality"], correct: 0 },
+      { question: "What makes me feel safest with you", options: ["Phone calls", "Physical closeness", "Consistent communication", "Long Walks"], correct: 2},
+      { question: "Something that turns me on", options: ["Your scent", "Your voice", "Your Touch", "All of the above"], correct: 3 },
+      { question: "My favourite memory of us", options: ["Halloween Weekend", "Anniversary Weekend", "Homecoming Weekend", "Blaq's Chanel Shoot Weekend"], correct: 1 },
+      { question: "Who is most likely to do PDA?", options: ["Gianna", "Akan" ], correct: 0 },
+      { question: "My favourite gift you've given me?", options: ["The shoulder bag", "The dress", "The girl with the emerald eyes"], correct: 2 },
+      { question: "The word I say the most", options: ["Oh!", "Interesting", "As how", "Chai"], correct: 0 },
+      { question: "A bad habit of mine", options: ["Biting my nails", "Chewing my hair", "Rubbing my hands together", "Not eating on time"], correct: 3 },
+      { question: "A phrase we say often", options: ["Chai, so sorry", "Oya nau", "It is well", "Scotty and the burti master"], correct: 3 },
+      { question: "Something you do that i pretend i hate but secretly love", options: ["Ragebaiting", "Buying me food", "Making my ears red"], correct: 0 },
+      { question: "Something you do that irks me", options: ["Not letting me walk you", "Ragebaiting", "Staring at me", "Touching my face"], correct:0 },
+      { question: "Random thing you do that gives me cuteness aggression", options: ["Yawning", "Dancing", "Pouting and being whiny", "Smiling"], correct: 2}
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.querySelector('.quiz-options');
+    const feedback = document.getElementById('feedback');
+    const scoreEl = document.getElementById('score');
+    const nextBtn = document.getElementById('next-btn');
+
+    function showQuestion() {
+      optionsEl.innerHTML = "";
+      feedback.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+
+      const q = questions[currentQuestion];
+      questionEl.textContent = q.question;
+
+      q.options.forEach((option, index) => {
+        const btn = document.createElement('button');
+        btn.classList.add('option');
+        btn.textContent = option;
+        btn.addEventListener('click', () => selectAnswer(index));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(index) {
+      const q = questions[currentQuestion];
+      const optionButtons = document.querySelectorAll('.option');
+
+      if (index === q.correct) {
+        feedback.textContent = "Mhm, Just like that";
+        score++;
+        optionButtons[index].classList.add('correct');
+      } else {
+        feedback.textContent = `Not quite right. The correct answer is: ${q.options[q.correct]}`;
+        optionButtons[index].classList.add('incorrect');
+        optionButtons[q.correct].classList.add('correct');
+      }
+
+      feedback.classList.remove('hidden');
+      scoreEl.textContent = `Score: ${score}/${currentQuestion + 1}`;
+      scoreEl.classList.remove('hidden');
+
+      optionButtons.forEach(btn => btn.disabled = true);
+
+      nextBtn.textContent = currentQuestion < questions.length - 1 ? "Next Question" : "Finish";
+      nextBtn.classList.remove('hidden');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+         } else {
+        questionEl.textContent = "Perfect! Just like you <3";
+        optionsEl.innerHTML = "";
+        feedback.textContent = `Your final score is ${score}/${questions.length}`;
+        nextBtn.style.display = "none";
+
+        const loveBtn = document.getElementById('loveletter-btn');
+        loveBtn.classList.remove('hidden');
+      }
+      
+    loveBtn.addEventListener('click', () => {
+      window.location.href = "loveletter.html"; // Redirects to the new page
+    });
+      }
+    );
+  </script>
+
+
+</body>
+</html>
